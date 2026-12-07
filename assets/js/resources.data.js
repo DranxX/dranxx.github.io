@@ -27,18 +27,19 @@
   };
 
   window.DRANXX_RESOURCES = Object.freeze({
+    // Broad areas of work, not file types. A model, a corpus, and a dataset all sit under
+    // AI & ML; the format and technique live in each item's tags and category label.
     categories: [
       { id: 'all', label: t('All resources', 'Semua resource') },
-      { id: 'models', label: t('Models', 'Model') },
-      { id: 'datasets', label: t('Datasets', 'Dataset') },
-      { id: 'tools', label: t('Tools', 'Tool') },
-      { id: 'roblox', label: t('Roblox packages', 'Paket Roblox') }
+      { id: 'ai', label: t('AI & ML', 'AI & ML') },
+      { id: 'games', label: t('Game systems', 'Sistem game') },
+      { id: 'devtools', label: t('Developer tools', 'Developer tools') }
     ],
     items: [
       {
         id: 'fed-1-320m',
         name: 'FED-1-320M',
-        category: 'models',
+        category: 'ai',
         categoryLabel: t('Decision model / Hugging Face', 'Model keputusan / Hugging Face'),
         description: t(
           'A 321.7M parameter decision model. It reads one input state and a set of typed questions, then returns a probability distribution for every option in a single forward pass, without generating text.',
@@ -69,7 +70,7 @@
       {
         id: 'adjustable-coil',
         name: 'Adjustable Coil',
-        category: 'roblox',
+        category: 'games',
         categoryLabel: t('Roblox tool', 'Tool Roblox'),
         description: t('A coil model with configurable settings, ready to import into Roblox Studio.', 'Model coil dengan pengaturan yang bisa disesuaikan, siap diimpor ke Roblox Studio.'),
         detail: t('Start with the included model and scripts, then adjust the coil settings for your game.', 'Gunakan model dan script yang tersedia, lalu sesuaikan pengaturan coil dengan kebutuhan game kamu.'),
@@ -85,7 +86,7 @@
       {
         id: 'blind-box',
         name: 'Blind Box',
-        category: 'roblox',
+        category: 'games',
         categoryLabel: t('Reward system', 'Sistem reward'),
         description: t('A compact blind-box system to study and adapt in Roblox Studio.', 'Sistem blind box ringkas untuk dipelajari dan disesuaikan di Roblox Studio.'),
         detail: t('This package is learning material. Review its structure and settings before adding it to the economy of a live game.', 'Paket ini ditujukan untuk belajar. Periksa struktur dan pengaturannya sebelum dipakai dalam sistem ekonomi game yang sudah dirilis.'),
@@ -101,7 +102,7 @@
       {
         id: 'chat-system',
         name: 'Chat System',
-        category: 'roblox',
+        category: 'games',
         categoryLabel: t('Communication system', 'Sistem komunikasi'),
         description: t('A chat-system model to inspect and adapt for your Roblox game.', 'Model sistem chat yang bisa dipelajari dan disesuaikan untuk game Roblox kamu.'),
         detail: t('Import the model, review its instances and scripts, then configure it for how players communicate in your game.', 'Impor modelnya, periksa instance dan script yang tersedia, lalu sesuaikan pengaturannya dengan cara pemain berkomunikasi di game kamu.'),
@@ -117,7 +118,7 @@
       {
         id: 'global-message',
         name: 'Global Message',
-        category: 'roblox',
+        category: 'games',
         categoryLabel: t('Messaging system', 'Sistem pesan'),
         description: t('A reusable global-message system for Roblox games.', 'Sistem global message yang bisa dipakai ulang di game Roblox.'),
         detail: t('Check who can send messages, how text is filtered, and how messages are delivered before using the package in a live game.', 'Periksa siapa yang boleh mengirim pesan, penyaringan teks, dan alur pengirimannya sebelum paket ini dipakai dalam game yang sudah dirilis.'),
@@ -133,7 +134,7 @@
       {
         id: 'obfuscation-system',
         name: 'Obfuscation System',
-        category: 'roblox',
+        category: 'devtools',
         categoryLabel: 'Developer utility',
         description: t('A Luau obfuscation experiment in an RBXM package, with readable source code included.', 'Eksperimen obfuscation Luau dalam paket RBXM, dilengkapi source code yang bisa dibaca.'),
         detail: t('Use it as a developer tool and learning reference. Server authority and input validation are still needed.', 'Gunakan sebagai tool developer dan bahan belajar. Otoritas di server dan validasi input tetap diperlukan.'),
@@ -149,7 +150,7 @@
       {
         id: 'unlimited-title-giver',
         name: 'Unlimited Tumpuk Title Giver',
-        category: 'roblox',
+        category: 'games',
         categoryLabel: t('Player title system', 'Sistem title pemain'),
         description: t('A Roblox title-giver system that displays multiple player titles in a stack.', 'Sistem title giver Roblox untuk menampilkan beberapa title pemain secara bertumpuk.'),
         detail: t('Adapt the title rules, permissions, and layout to your game.', 'Sesuaikan aturan pemberian title, izin pengguna, dan tata letaknya dengan game kamu.'),
@@ -165,7 +166,7 @@
       {
         id: 'scholarmesh',
         name: 'ScholarMesh',
-        category: 'tools',
+        category: 'devtools',
         categoryLabel: t('Python / MCP server', 'Server MCP Python'),
         description: t(
           'A federated MCP server for academic paper search: 43 sources behind 50 tools, installed with uv.',
@@ -205,7 +206,7 @@
       {
         id: 'typed-decisions-v1',
         name: 'Typed Decisions v1',
-        category: 'datasets',
+        category: 'ai',
         categoryLabel: t('Hugging Face dataset', 'Dataset Hugging Face'),
         description: t(
           '458,093 typed decisions across 17 sub-datasets in English and Indonesian. Every answer is a full probability distribution over options, categories, or score levels.',
@@ -236,7 +237,7 @@
       {
         id: 'corpus-cleaning-v1',
         name: 'Corpus Cleaning v1',
-        category: 'datasets',
+        category: 'ai',
         categoryLabel: t('Hugging Face dataset', 'Dataset Hugging Face'),
         description: t(
           'A paired dirty and clean text dataset for training text-cleaning models, in Indonesian, English, and Chinese. Over a million rows in three columns: lang, raw, clean.',
@@ -267,7 +268,7 @@
       {
         id: 'corpus-indonesian-20m',
         name: 'Corpus-Indonesian-20M',
-        category: 'datasets',
+        category: 'ai',
         categoryLabel: t('Hugging Face dataset', 'Dataset Hugging Face'),
         description: t(
           'An Indonesian-only pretraining corpus: 4.1 billion tokens and 21.9 million rows in a single text column, language-filtered and exact-deduplicated.',
