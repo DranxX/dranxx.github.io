@@ -385,6 +385,31 @@
 
 .project-cover.has-preview .project-code { opacity: 0; }
 
+/* Projects without a screenshot keep the shared placeholder instead of an empty box. */
+.project-cover.is-fallback {
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--drx-primary) 12%, transparent), transparent 58%),
+    linear-gradient(90deg, transparent 49.7%, var(--line) 50%, transparent 50.3%),
+    linear-gradient(0deg, transparent 49.7%, var(--line) 50%, transparent 50.3%);
+  background-size: auto, 54px 54px, 54px 54px;
+}
+
+.project-cover-caption {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 110px;
+  z-index: 2;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.project-cover.is-fallback .project-cover-caption { opacity: 1; }
+
 .project-view {
   position: absolute;
   left: 18px;

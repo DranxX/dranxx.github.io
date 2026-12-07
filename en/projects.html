@@ -4,44 +4,364 @@
   <link rel="icon" type="image/webp" href="../assets/profile_nobg.webp">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projects by DranxX: games, software, bots, and AI experiments, with case studies and links to source code.">
+  <meta name="description" content="Twelve public projects by DranxX: a Roblox team PvP game, a Rust file manager, a repository visualizer, WhatsApp and Discord bots, and ML tooling.">
   <meta property="og:type" content="website">
     <meta property="og:site_name" content="DranxX Studio">
-    <meta property="og:title" content="Projects - DranxX Studio">
-    <meta property="og:description" content="Projects by DranxX: games, software, bots, and AI experiments, with case studies and links to source code.">
-    <meta property="og:url" content="https://dranxx.github.io/en/projects/">
+    <meta property="og:title" content="Projects: games, developer tools, bots, and AI | DranxX">
+    <meta property="og:description" content="Twelve public projects by DranxX: a Roblox team PvP game, a Rust file manager, a repository visualizer, WhatsApp and Discord bots, and ML tooling.">
+    <meta property="og:url" content="https://dranxx.github.io/en/projects">
     <meta property="og:image" content="https://dranxx.github.io/assets/og/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="DranxX — game & software developer">
     <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="id_ID">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Projects - DranxX Studio">
-    <meta name="twitter:description" content="Projects by DranxX: games, software, bots, and AI experiments, with case studies and links to source code.">
+    <meta name="twitter:title" content="Projects: games, developer tools, bots, and AI | DranxX">
+    <meta name="twitter:description" content="Twelve public projects by DranxX: a Roblox team PvP game, a Rust file manager, a repository visualizer, WhatsApp and Discord bots, and ML tooling.">
     <meta name="twitter:image" content="https://dranxx.github.io/assets/og/og-image.png">
   <meta name="theme-color" content="#121212">
-  <link rel="preload" href="assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2" as="font" type="font/woff2" crossorigin><script>try{sessionStorage.getItem("dranxx-brand-seen")?document.documentElement.classList.add("brand-seen"):sessionStorage.setItem("dranxx-brand-seen","1")}catch(e){}</script>
-  <title>Projects - DranxX Studio</title>
-  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=e2a4b6c8d0">
-  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css?v=b8d2f4a6c1">
-  <link rel="stylesheet" href="../assets/vendor/drx/drx-framework.css?v=b8d2f4a6c1">
-  <link rel="stylesheet" href="../assets/css/tokens.css?v=e2a4b6c8d1">
-  <link rel="stylesheet" href="../assets/css/base.css?v=e2a4b6c8d2">
-  <link rel="stylesheet" href="../assets/css/layout.css?v=e2a4b6c8d3">
-  <link rel="stylesheet" href="../assets/css/components.css?v=e2a4b6c8d4">
-  <link rel="stylesheet" href="../assets/css/pages.css?v=e9b4d7a2c6">
-  <link rel="stylesheet" href="../assets/css/responsive.css?v=e4a7c1d5b8">
-  <script src="../assets/js/site.config.js?v=f3a8c1e6d9" defer></script>
-  <script src="../assets/js/data.js?v=d7e2a5c9b4" defer></script>
-  <script src="../assets/js/shell.js?v=e2a4b6c8d7" defer></script>
-  <script src="../assets/js/collections.js?v=a8c3e6d1f5" defer></script>
+  <link rel="preload" href="../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1z3bWuQ.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../assets/fonts/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2" as="font" type="font/woff2" crossorigin><script>try{sessionStorage.getItem("dranxx-brand-seen")?document.documentElement.classList.add("brand-seen"):sessionStorage.setItem("dranxx-brand-seen","1")}catch(e){}</script>
+  <title>Projects: games, developer tools, bots, and AI | DranxX</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=08f5031873">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css?v=adfb165c71">
+  <link rel="stylesheet" href="../assets/vendor/drx/drx-framework.css?v=6d7eaf5164">
+  <link rel="stylesheet" href="../assets/css/tokens.css?v=2951c6c7ee">
+  <link rel="stylesheet" href="../assets/css/base.css?v=4b06db7f03">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=73605bdbd8">
+  <link rel="stylesheet" href="../assets/css/components.css?v=71f649c743">
+  <link rel="stylesheet" href="../assets/css/pages.css?v=f657fd3ce9">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=256855a3d9">
+  <script src="../assets/js/site.config.js?v=482a0fbbc9" defer></script>
+  <script src="../assets/js/data.js?v=7ae0d7aa77" defer></script>
+  <script src="../assets/js/shell.js?v=50518f471f" defer></script>
+  <script src="../assets/js/collections.js?v=85e7f1e3b8" defer></script>
   <script src="../assets/vendor/drx/js/drx.js?v=2608beed07" defer></script>
-  <script src="../assets/js/app.js?v=a5c7e9b1d3" defer></script>
+  <script src="../assets/js/app.js?v=9d32056d1a" defer></script>
   <noscript><style>.drx-reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
-  <link rel="alternate" hreflang="en" href="../en/projects">
-  <link rel="alternate" hreflang="id" href="../id/projects">
+  <link rel="canonical" href="https://dranxx.github.io/en/projects">
+  <link rel="alternate" hreflang="en" href="https://dranxx.github.io/en/projects">
+  <link rel="alternate" hreflang="id" href="https://dranxx.github.io/id/projects">
+  <link rel="alternate" hreflang="x-default" href="https://dranxx.github.io/en/projects">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://dranxx.github.io/#person",
+      "name": "Bramadya Fiqri Kurniawan Sinaga",
+      "alternateName": "DranxX",
+      "url": "https://dranxx.github.io/en/",
+      "image": "https://dranxx.github.io/assets/profile.webp",
+      "jobTitle": "Game and software developer",
+      "email": "mailto:dranxx.contact@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "ID"
+      },
+      "sameAs": [
+        "https://github.com/DranxX",
+        "https://orcid.org/0009-0008-5316-6422",
+        "https://youtube.com/@TheDranxX",
+        "https://instagram.com/the_dranxx",
+        "https://tiktok.com/@thedranxx",
+        "https://dsc.gg/dranxx"
+      ],
+      "knowsAbout": [
+        "Roblox game development",
+        "Luau",
+        "Multiplayer backend systems",
+        "Python",
+        "Rust",
+        "Machine learning",
+        "Model training",
+        "Developer tooling"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dranxx.github.io/#website",
+      "url": "https://dranxx.github.io/",
+      "name": "DranxX",
+      "inLanguage": [
+        "en",
+        "id"
+      ],
+      "publisher": {
+        "@id": "https://dranxx.github.io/#person"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://dranxx.github.io/en/projects#webpage",
+      "url": "https://dranxx.github.io/en/projects",
+      "name": "Projects: games, developer tools, bots, and AI | DranxX",
+      "description": "Twelve public projects by DranxX: a Roblox team PvP game, a Rust file manager, a repository visualizer, WhatsApp and Discord bots, and ML tooling.",
+      "isPartOf": {
+        "@id": "https://dranxx.github.io/#website"
+      },
+      "about": {
+        "@id": "https://dranxx.github.io/#person"
+      },
+      "inLanguage": "en",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 12,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "VideoGame",
+              "name": "Bentengan",
+              "description": "Team PvP on Roblox with cross-server matchmaking, jail and rescue rounds, teleport recovery, and purchase handling.",
+              "url": "https://dranxx.github.io/en/Project/Bentengan/",
+              "keywords": [
+                "Roblox",
+                "Multiplayer",
+                "Matchmaking"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              },
+              "gamePlatform": "Roblox"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "FilemoFM",
+              "description": "Portable file manager for Windows and Linux with a SQLite metadata catalog, optional local semantic search, and queued file operations.",
+              "codeRepository": "https://github.com/DranxX/FilemoFM",
+              "programmingLanguage": [
+                "Rust"
+              ],
+              "keywords": [
+                "Desktop app",
+                "SQLite",
+                "egui"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "CodeMap",
+              "description": "Offline Rust tool that scans a repository and writes a self-contained HTML treemap with file filters and SVG or PNG export.",
+              "codeRepository": "https://github.com/DranxX/CodeMap",
+              "programmingLanguage": [
+                "Rust"
+              ],
+              "keywords": [
+                "Developer tooling",
+                "Visualization"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "corpus-cleaner",
+              "description": "LoRA fine-tuning toolkit that turns raw text into clean text in Indonesian, English, and Chinese, with training, cache, and inference scripts.",
+              "codeRepository": "https://github.com/DranxX/corpus-cleaner",
+              "programmingLanguage": [
+                "Python"
+              ],
+              "keywords": [
+                "Machine learning",
+                "LoRA",
+                "Text cleaning"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "ScholarMesh",
+              "description": "MCP server that searches 43 academic sources at once, deduplicates by DOI and title, and tags where each result also appeared.",
+              "codeRepository": "https://github.com/DranxX/ScholarMesh",
+              "programmingLanguage": [
+                "Python"
+              ],
+              "keywords": [
+                "MCP",
+                "Research tooling"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              },
+              "url": "https://github.com/DranxX/ScholarMesh"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "DrXporter",
+              "description": "Two-way sync between Roblox Studio and a local editor, using a Luau plugin and a TypeScript service.",
+              "codeRepository": "https://github.com/DranxX/DrXporter",
+              "programmingLanguage": [
+                "Luau",
+                "TypeScript"
+              ],
+              "keywords": [
+                "Roblox",
+                "Developer tooling"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "MyRobloxAssets",
+              "description": "Reusable Roblox models and scripts packaged as RBXM files for Studio.",
+              "codeRepository": "https://github.com/DranxX/MyRobloxAssets",
+              "programmingLanguage": [
+                "Luau"
+              ],
+              "keywords": [
+                "Roblox",
+                "Game assets"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "SAZA Bot ZAPO",
+              "description": "WhatsApp bot starter in TypeScript on Bun, connected through ZAPO, with plugins that reload on save.",
+              "codeRepository": "https://github.com/DranxX/SAZA-Bot-ZAPO",
+              "programmingLanguage": [
+                "TypeScript"
+              ],
+              "keywords": [
+                "WhatsApp bot",
+                "Bun",
+                "ZAPO"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "SAZA Bot Baileys",
+              "description": "WhatsApp bot starter on Baileys that runs on Bun or npm, loads JS and TS plugins, and keeps sessions in SQLite.",
+              "codeRepository": "https://github.com/DranxX/SAZA-Bot-Baileys",
+              "programmingLanguage": [
+                "JavaScript",
+                "TypeScript"
+              ],
+              "keywords": [
+                "WhatsApp bot",
+                "Baileys"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "SAZA Bot Go",
+              "description": "WhatsApp bot starter in Go on whatsmeow, with compile-time plugins, SQLite stores, rich replies, and reconnect handling.",
+              "codeRepository": "https://github.com/DranxX/SAZA-Bot-Go",
+              "programmingLanguage": [
+                "Go"
+              ],
+              "keywords": [
+                "WhatsApp bot",
+                "whatsmeow"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Discord Bot",
+              "description": "Discord bot in TypeScript with a discord.js client, a Fastify API on Prisma and Postgres, and a Next.js admin dashboard.",
+              "codeRepository": "https://github.com/DranxX/Discord-Bot-Ts",
+              "programmingLanguage": [
+                "TypeScript"
+              ],
+              "keywords": [
+                "Discord bot",
+                "Fastify",
+                "Prisma"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "ChatBot",
+              "description": "Small Flask endpoint on Vercel that turns a player message into a short reply in an NPC voice using Gemini.",
+              "codeRepository": "https://github.com/DranxX/chatbot",
+              "programmingLanguage": [
+                "Python"
+              ],
+              "keywords": [
+                "NPC dialogue",
+                "Gemini",
+                "Flask"
+              ],
+              "author": {
+                "@id": "https://dranxx.github.io/#person"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</script>
 </head>
 <body data-page="projects">
   <a class="skip-link" href="#main-content">Skip navigation</a>
@@ -53,7 +373,7 @@
       <div class="wrap">
         <div class="section-label drx-reveal">Projects</div>
         <h1 class="page-title drx-reveal">My <span class="yellow">projects</span></h1>
-        <p class="page-lead drx-reveal">Multiplayer games, everyday tools, bots, and AI experiments. Read the story behind a project or go straight to its source code.</p>
+        <p class="page-lead drx-reveal">Multiplayer games, developer tools, bots, and AI systems. Each card links to the source code or to a written breakdown. Models, datasets, and Roblox packages live in <a class="text-link" href="resources">Resources</a>.</p>
         <span class="page-code" aria-hidden="true">SRC</span>
       </div>
     </header>
@@ -79,19 +399,13 @@
           </div>
 
           <div class="project-facet-row">
-            <div class="catalog-filters" role="group" aria-label="Project categories">
-              <button class="catalog-filter" type="button" data-project-filter="all" aria-pressed="true">All</button>
-              <button class="catalog-filter" type="button" data-project-filter="game" aria-pressed="false">Games</button>
-              <button class="catalog-filter" type="button" data-project-filter="software" aria-pressed="false">Software &amp; tools</button>
-              <button class="catalog-filter" type="button" data-project-filter="automation" aria-pressed="false">Bots &amp; automation</button>
-              <button class="catalog-filter" type="button" data-project-filter="ai" aria-pressed="false">AI &amp; data</button>
-            </div>
+            <div class="catalog-filters" role="group" aria-label="Project categories" data-project-filters></div>
             <button class="drx-btn drx-btn-ghost project-clear" type="button" data-project-clear disabled>Reset</button>
           </div>
         </div>
 
         <div class="project-result-bar drx-reveal">
-          <span data-project-count role="status" aria-live="polite">8 projects</span>
+          <span data-project-count role="status" aria-live="polite">12 projects</span>
           <span data-project-summary>All projects</span>
         </div>
 

@@ -35,7 +35,8 @@
         datasetSourceLabel: name => `Lihat ${name} di Hugging Face`,
         actionCopy: {
           install: { label: 'Install', icon: 'bi-box-arrow-up-right', aria: name => `Install ${name} dari PyPI` },
-          open: { label: 'Buka dataset', icon: 'bi-box-arrow-up-right', aria: name => `Buka dataset ${name} di Hugging Face` }
+          open: { label: 'Buka dataset', icon: 'bi-box-arrow-up-right', aria: name => `Buka dataset ${name} di Hugging Face` },
+          model: { label: 'Lihat model', icon: 'bi-box-arrow-up-right', aria: name => `Lihat model ${name} di Hugging Face` }
         },
         details: 'Lihat detail',
         detailsLabel: name => `Lihat detail ${name}`,
@@ -65,7 +66,8 @@
         datasetSourceLabel: name => `View ${name} on Hugging Face`,
         actionCopy: {
           install: { label: 'Install', icon: 'bi-box-arrow-up-right', aria: name => `Install ${name} on PyPI` },
-          open: { label: 'Open dataset', icon: 'bi-box-arrow-up-right', aria: name => `Open the ${name} dataset on Hugging Face` }
+          open: { label: 'Open dataset', icon: 'bi-box-arrow-up-right', aria: name => `Open the ${name} dataset on Hugging Face` },
+          model: { label: 'View model', icon: 'bi-box-arrow-up-right', aria: name => `View the ${name} model on Hugging Face` }
         },
         details: 'View details',
         detailsLabel: name => `View ${name} details`,
@@ -99,6 +101,7 @@
     }
 
     getFormat(resource) {
+      if (resource.format) return resource.format;
       const extension = (resource.fileName || '').match(/\.[^./]+$/);
       return extension ? extension[0].toLowerCase() : '-';
     }

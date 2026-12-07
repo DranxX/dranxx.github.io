@@ -119,6 +119,23 @@
 
     const projectDiscovery = document.querySelector('[data-project-discovery]');
     if (projectDiscovery) {
+      // Categories live in data.js, so a new area of work needs no markup change.
+      const filterHost = projectDiscovery.querySelector('[data-project-filters]');
+      if (filterHost) {
+        const categories = [
+          { id: 'all', label: isIndonesian ? 'Semua' : 'All' },
+          ...(window.DRANXX_DATA?.projectCategories || [])
+        ];
+        filterHost.replaceChildren(...categories.map(category => {
+          const button = document.createElement('button');
+          button.className = 'catalog-filter';
+          button.type = 'button';
+          button.dataset.projectFilter = category.id;
+          button.setAttribute('aria-pressed', String(category.id === 'all'));
+          button.textContent = category.label;
+          return button;
+        }));
+      }
       const normalizeFilterText = value => String(value)
         .normalize('NFKD')
         .replace(/[\u0300-\u036f]/g, '')

@@ -231,13 +231,8 @@
     }
   };
 
-  const getGitHubPreview = item => {
-    const repository = getGitHubRepository(item.url);
-    if (!repository) return '';
-    const cacheKey = `dranxx-portfolio-${item.id}`;
-    return `https://opengraph.githubassets.com/${encodeURIComponent(cacheKey)}/${encodeURIComponent(repository.owner)}/${encodeURIComponent(repository.repository)}`;
-  };
-
+  // Previews are local files only. A third-party screenshot service was used before, and when
+  // that request failed the cover stayed empty with no way to tell why.
   const getLocalPreview = item => item.preview || '';
 
   const github = config.github || {};
@@ -304,16 +299,15 @@
   const getOrderedProjects = () => projects;
 
   const attachPreview = (container, item, className, eager) => {
-    const localPreviewUrl = getLocalPreview(item);
-    const gitHubPreviewUrl = getGitHubPreview(item);
-    const previewUrl = localPreviewUrl || gitHubPreviewUrl;
-    if (!previewUrl) return;
+    const previewUrl = getLocalPreview(item);
+    if (!previewUrl) {
+      container.classList.add('is-fallback');
+      return;
+    }
     container.classList.add('media-pending');
     container.setAttribute('aria-busy', 'true');
     const preview = setAttributes(create('img', className), {
       alt: '',
-      width: '1280',
-      height: '640',
       loading: eager ? 'eager' : 'lazy',
       decoding: 'async'
     });
@@ -327,17 +321,13 @@
     };
     preview.addEventListener('load', markLoaded, { once: true });
     preview.addEventListener('error', () => {
-      if (gitHubPreviewUrl && preview.src !== gitHubPreviewUrl) {
-        preview.src = gitHubPreviewUrl;
-        return;
-      }
-      container.classList.add('preview-failed');
       finishPreview();
+      container.classList.add('is-fallback');
       preview.remove();
-    });
+    }, { once: true });
     preview.src = previewUrl;
-    if (preview.complete && preview.naturalWidth > 0) markLoaded();
     container.append(preview);
+    if (preview.complete && preview.naturalWidth > 0) markLoaded();
   };
 
   const createProject = (item, index = 0) => {
@@ -365,6 +355,7 @@
     const previewAction = create('span', 'project-view');
     previewAction.append(repository ? copy.openRepository : copy.openCase, setAttributes(create('i', external ? 'bi bi-arrow-up-right' : 'bi bi-arrow-right'), { 'aria-hidden': 'true' }));
     cover.append(
+      setAttributes(create('span', 'project-cover-caption', item.categoryLabel), { 'aria-hidden': 'true' }),
       setAttributes(create('span', 'project-code', item.code), { 'aria-hidden': 'true' }),
       previewAction
     );

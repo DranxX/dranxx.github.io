@@ -28,17 +28,48 @@
 
   window.DRANXX_RESOURCES = Object.freeze({
     categories: [
-      { id: 'all', label: 'All resources' },
-      { id: 'systems', label: 'Systems' },
-      { id: 'tools', label: 'Tools' },
-      { id: 'utilities', label: 'Utilities' },
-      { id: 'datasets', label: 'Datasets' }
+      { id: 'all', label: t('All resources', 'Semua resource') },
+      { id: 'models', label: t('Models', 'Model') },
+      { id: 'datasets', label: t('Datasets', 'Dataset') },
+      { id: 'tools', label: t('Tools', 'Tool') },
+      { id: 'roblox', label: t('Roblox packages', 'Paket Roblox') }
     ],
     items: [
       {
+        id: 'fed-1-320m',
+        name: 'FED-1-320M',
+        category: 'models',
+        categoryLabel: t('Decision model / Hugging Face', 'Model keputusan / Hugging Face'),
+        description: t(
+          'A 321.7M parameter decision model. It reads one input state and a set of typed questions, then returns a probability distribution for every option in a single forward pass, without generating text.',
+          'Model keputusan 321,7 juta parameter. Model membaca satu input state dan sekumpulan pertanyaan bertipe, lalu mengembalikan distribusi probabilitas untuk setiap opsi dalam satu forward pass, tanpa menghasilkan teks.'
+        ),
+        detail: t(
+          'The encoder is mmBERT with 22 layers and 768 hidden size, extended to a 32,768 token context with YaRN. A two-layer marker-attention head scores the options you pass at inference time, so the label set can change between requests without retraining. Question types are choice, score, and noul. On the typed-decisions test split it reaches 0.3850 accuracy and 0.6658 KL against the gold distribution, with 18.82 ms p50 latency on an H100 at batch size 1.',
+          'Encodernya mmBERT dengan 22 layer dan hidden size 768, diperluas ke konteks 32.768 token memakai YaRN. Head marker-attention dua layer menilai opsi yang diberikan saat inference, sehingga kumpulan label bisa berubah antar request tanpa training ulang. Tipe pertanyaannya choice, score, dan noul. Pada test split typed-decisions, akurasinya 0,3850 dan KL 0,6658 terhadap distribusi gold, dengan latensi p50 18,82 ms di H100 pada batch size 1.'
+        ),
+        tags: ['Transformers', 'safetensors', t('Zero-shot classification', 'Klasifikasi zero-shot'), 'Apache 2.0'],
+        action: 'model',
+        externalUrl: 'https://huggingface.co/DranxX/FED-1-320M',
+        sourceUrl: 'https://huggingface.co/DranxX/FED-1-320M',
+        sourceBrand: 'huggingface',
+        icon: `${assetBase}/brands/huggingface.svg`,
+        format: 'safetensors',
+        published: true,
+        latestVersionId: 'current',
+        versions: [{
+          id: 'current',
+          version: 'v1',
+          channel: 'stable',
+          releasedAt: '2026-12-07',
+          note: t('First public release on Hugging Face.', 'Rilis publik pertama di Hugging Face.'),
+          published: true
+        }]
+      },
+      {
         id: 'adjustable-coil',
         name: 'Adjustable Coil',
-        category: 'tools',
+        category: 'roblox',
         categoryLabel: t('Roblox tool', 'Tool Roblox'),
         description: t('A coil model with configurable settings, ready to import into Roblox Studio.', 'Model coil dengan pengaturan yang bisa disesuaikan, siap diimpor ke Roblox Studio.'),
         detail: t('Start with the included model and scripts, then adjust the coil settings for your game.', 'Gunakan model dan script yang tersedia, lalu sesuaikan pengaturan coil dengan kebutuhan game kamu.'),
@@ -54,7 +85,7 @@
       {
         id: 'blind-box',
         name: 'Blind Box',
-        category: 'systems',
+        category: 'roblox',
         categoryLabel: t('Reward system', 'Sistem reward'),
         description: t('A compact blind-box system to study and adapt in Roblox Studio.', 'Sistem blind box ringkas untuk dipelajari dan disesuaikan di Roblox Studio.'),
         detail: t('This package is learning material. Review its structure and settings before adding it to the economy of a live game.', 'Paket ini ditujukan untuk belajar. Periksa struktur dan pengaturannya sebelum dipakai dalam sistem ekonomi game yang sudah dirilis.'),
@@ -70,7 +101,7 @@
       {
         id: 'chat-system',
         name: 'Chat System',
-        category: 'systems',
+        category: 'roblox',
         categoryLabel: t('Communication system', 'Sistem komunikasi'),
         description: t('A chat-system model to inspect and adapt for your Roblox game.', 'Model sistem chat yang bisa dipelajari dan disesuaikan untuk game Roblox kamu.'),
         detail: t('Import the model, review its instances and scripts, then configure it for how players communicate in your game.', 'Impor modelnya, periksa instance dan script yang tersedia, lalu sesuaikan pengaturannya dengan cara pemain berkomunikasi di game kamu.'),
@@ -86,7 +117,7 @@
       {
         id: 'global-message',
         name: 'Global Message',
-        category: 'systems',
+        category: 'roblox',
         categoryLabel: t('Messaging system', 'Sistem pesan'),
         description: t('A reusable global-message system for Roblox games.', 'Sistem global message yang bisa dipakai ulang di game Roblox.'),
         detail: t('Check who can send messages, how text is filtered, and how messages are delivered before using the package in a live game.', 'Periksa siapa yang boleh mengirim pesan, penyaringan teks, dan alur pengirimannya sebelum paket ini dipakai dalam game yang sudah dirilis.'),
@@ -102,7 +133,7 @@
       {
         id: 'obfuscation-system',
         name: 'Obfuscation System',
-        category: 'utilities',
+        category: 'roblox',
         categoryLabel: 'Developer utility',
         description: t('A Luau obfuscation experiment in an RBXM package, with readable source code included.', 'Eksperimen obfuscation Luau dalam paket RBXM, dilengkapi source code yang bisa dibaca.'),
         detail: t('Use it as a developer tool and learning reference. Server authority and input validation are still needed.', 'Gunakan sebagai tool developer dan bahan belajar. Otoritas di server dan validasi input tetap diperlukan.'),
@@ -118,7 +149,7 @@
       {
         id: 'unlimited-title-giver',
         name: 'Unlimited Tumpuk Title Giver',
-        category: 'systems',
+        category: 'roblox',
         categoryLabel: t('Player title system', 'Sistem title pemain'),
         description: t('A Roblox title-giver system that displays multiple player titles in a stack.', 'Sistem title giver Roblox untuk menampilkan beberapa title pemain secara bertumpuk.'),
         detail: t('Adapt the title rules, permissions, and layout to your game.', 'Sesuaikan aturan pemberian title, izin pengguna, dan tata letaknya dengan game kamu.'),
@@ -132,42 +163,42 @@
         versions: [currentVersion('2026-01-26', t('Public build from the repository.', 'Build publik dari repositori.'))]
       },
       {
-        id: 'paper-research-mcp',
-        name: 'Paper-Research-MCP',
+        id: 'scholarmesh',
+        name: 'ScholarMesh',
         category: 'tools',
         categoryLabel: t('Python / MCP server', 'Server MCP Python'),
         description: t(
-          'A federated MCP server for academic paper search: 31 sources behind 36 tools, installable with uv.',
-          'Server MCP terfederasi untuk pencarian paper akademik: 31 sumber di balik 36 tools, dipasang dengan uv.'
+          'A federated MCP server for academic paper search: 43 sources behind 50 tools, installed with uv.',
+          'Server MCP terfederasi untuk pencarian paper akademik: 43 sumber di balik 50 tools, dipasang dengan uv.'
         ),
         detail: t(
-          'Search OpenAlex, arXiv, Semantic Scholar, GARUDA, and more from one MCP server. The federation layer fans keywords out to every source in parallel, deduplicates by DOI and title, and returns a manual fallback URL when a source blocks or rate limits. The free sources need no API key.',
-          'Cari ke OpenAlex, arXiv, Semantic Scholar, GARUDA, dan sumber lain dari satu server MCP. Lapisan federasinya mengirim keyword ke semua sumber secara paralel, mendeduplikasi lewat DOI dan judul, lalu mengembalikan URL fallback manual saat ada sumber yang memblokir atau membatasi. Sumber gratisnya tidak butuh API key.'
+          'One search call sends up to eight keywords to the sources in parallel, deduplicates by DOI and normalised title, and tags each result with the other sources that carried it. 21 sources need no API key, blocked sources return a structured response with a manual fallback URL, and repeated queries are served from a two hour SQLite cache.',
+          'Satu panggilan pencarian mengirim sampai delapan keyword ke semua sumber secara paralel, mendeduplikasi lewat DOI dan judul yang dinormalisasi, lalu menandai tiap hasil dengan sumber lain yang memuatnya. 21 sumber tidak butuh API key, sumber yang terblokir mengembalikan respons terstruktur berisi URL fallback manual, dan query yang berulang dilayani dari cache SQLite dua jam.'
         ),
         tags: ['Python', 'MCP', 'uv', 'PyPI'],
-        preview: `${assetBase}/previews/paper-research-mcp.png`,
+        preview: `${assetBase}/previews/scholarmesh.png`,
         action: 'install',
-        externalUrl: 'https://pypi.org/project/paper-research-mcp/',
-        sourceUrl: 'https://github.com/DranxX/Paper-Research-MCP',
+        externalUrl: 'https://pypi.org/project/scholarmesh/',
+        sourceUrl: 'https://github.com/DranxX/ScholarMesh',
         sourceBrand: 'github',
         icon: `${assetBase}/brands/python.svg`,
         installation: t(
-          ['Install the package with uv: uv tool install paper-research-mcp', 'Add the server block to your MCP client config with command uvx and args paper-research-mcp', 'Restart the client, then call the search tools'],
-          ['Pasang paketnya dengan uv: uv tool install paper-research-mcp', 'Tambahkan blok server ke config MCP client kamu dengan command uvx dan args paper-research-mcp', 'Restart client-nya, lalu panggil tools pencariannya']
+          ['Install the package with uv: uv tool install scholarmesh', 'Add the server block to your MCP client config with command uvx and args scholarmesh', 'Restart the client, then call the search tools'],
+          ['Pasang paketnya dengan uv: uv tool install scholarmesh', 'Tambahkan blok server ke config MCP client kamu dengan command uvx dan args scholarmesh', 'Restart client-nya, lalu panggil tools pencariannya']
         ),
         terms: t(
-          'MIT licensed. Free sources work without an API key, and premium connectors activate only when their environment variables are set.',
-          'Lisensi MIT. Sumber gratis bisa dipakai tanpa API key, dan konektor premium aktif hanya jika environment variable-nya diisi.'
+          'MIT licensed. 21 sources work without an API key, and keyed sources activate only when their environment variables are set.',
+          'Lisensi MIT. 21 sumber bisa dipakai tanpa API key, dan sumber berbasis key aktif hanya jika environment variable-nya diisi.'
         ),
-        fileName: 'paper_research_mcp-0.1.3-py3-none-any.whl',
+        format: 'Python package',
         published: true,
         latestVersionId: 'current',
         versions: [{
           id: 'current',
-          version: '0.1.3',
+          version: '0.5.5',
           channel: 'stable',
-          releasedAt: '2026-11-14',
-          note: t('First public release on PyPI.', 'Rilis publik pertama di PyPI.'),
+          releasedAt: '2026-11-21',
+          note: t('Current release on PyPI under the ScholarMesh name.', 'Rilis terbaru di PyPI dengan nama ScholarMesh.'),
           published: true
         }]
       },
