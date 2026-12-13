@@ -167,7 +167,24 @@
         'aria-label': ui.toggleTheme,
         'aria-pressed': 'false'
       });
-      floatingTheme.append(setAttributes(create('i', 'bi bi-moon'), { 'aria-hidden': 'true' }));
+      // Static inline SVG: crescent cut + rays morph between moon and sun in CSS.
+      floatingTheme.innerHTML = `<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="drx-moon-mask">
+          <rect width="24" height="24" fill="#fff"></rect>
+          <circle class="theme-bite" cx="30" cy="6" r="8.5" fill="#000"></circle>
+        </mask>
+        <circle class="theme-core" cx="12" cy="12" r="5.4" mask="url(#drx-moon-mask)"></circle>
+        <g class="theme-rays">
+          <line x1="12" y1="3.8" x2="12" y2="1.8"></line>
+          <line x1="12" y1="20.2" x2="12" y2="22.2"></line>
+          <line x1="3.8" y1="12" x2="1.8" y2="12"></line>
+          <line x1="20.2" y1="12" x2="22.2" y2="12"></line>
+          <line x1="17.8" y1="6.2" x2="19.21" y2="4.79"></line>
+          <line x1="17.8" y1="17.8" x2="19.21" y2="19.21"></line>
+          <line x1="6.2" y1="17.8" x2="4.79" y2="19.21"></line>
+          <line x1="6.2" y1="6.2" x2="4.79" y2="4.79"></line>
+        </g>
+      </svg>`;
 
       // Contact bubble: opens a small email panel (chatbot slot for later).
       const chatPanel = setAttributes(create('div', 'chat-panel'), {

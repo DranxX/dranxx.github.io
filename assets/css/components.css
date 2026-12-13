@@ -606,8 +606,10 @@ html.brand-seen .nav-logo .brand-xX { animation: none; }
   color: var(--foreground);
   font-size: 17px;
   cursor: pointer;
-  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 280ms cubic-bezier(.34, 1.56, .64, 1);
 }
+
+.floating-theme:active { transform: scale(.86); }
 
 .floating-theme:hover {
   border-color: var(--drx-primary);
@@ -617,6 +619,35 @@ html.brand-seen .nav-logo .brand-xX { animation: none; }
 .floating-theme:focus-visible {
   outline: 2px solid var(--drx-primary);
   outline-offset: 2px;
+}
+
+/* Theme icon: moon <-> sun morph driven by html[data-theme]. */
+.theme-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.theme-icon .theme-core { fill: currentColor; stroke: none; }
+.theme-icon .theme-rays {
+  transform-origin: 12px 12px;
+  transition: transform 520ms cubic-bezier(.34, 1.56, .64, 1), opacity 320ms ease;
+}
+.theme-icon .theme-bite { transition: cx 520ms cubic-bezier(.34, 1.56, .64, 1), cy 520ms cubic-bezier(.34, 1.56, .64, 1); }
+html:not([data-theme="light"]) .theme-icon .theme-rays { transform: scale(.3) rotate(-70deg); opacity: 0; }
+html:not([data-theme="light"]) .theme-icon .theme-bite { cx: 16.6px; cy: 7.2px; }
+/* While the circular reveal runs, hold the icon morph so it plays after it. */
+html.theme-switching .theme-icon .theme-rays,
+html.theme-switching .theme-icon .theme-bite { transition-delay: 440ms; }
+html:not(.theme-ready) .theme-icon .theme-rays,
+html:not(.theme-ready) .theme-icon .theme-bite { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon .theme-rays,
+  .theme-icon .theme-bite,
+  .floating-theme { transition: none; }
 }
 
 /* Contact bubble: the yellow brand action, bottom-right. */

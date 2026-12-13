@@ -141,18 +141,45 @@ globalThis.DRX = (() => {
       if (icon) icon.className = stored === 'dark' ? 'bi bi-moon' : 'bi bi-sun';
       toggle.setAttribute('aria-pressed', String(stored === 'light'));
       toggle.addEventListener('click', () => {
-        const isLight = document.documentElement.classList.toggle('light');
-        const theme = isLight ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('drx-theme', theme); } catch (_) { /* Theme still works for this page. */ }
-        toggles.forEach(item => {
-          const itemIcon = item.querySelector('i');
-          if (itemIcon) itemIcon.className = theme === 'dark' ? 'bi bi-moon' : 'bi bi-sun';
-          item.setAttribute('aria-pressed', String(theme === 'light'));
-        });
-        emit(document.documentElement, 'theme-change', { theme });
+        const apply = () => {
+          const isLight = document.documentElement.classList.toggle('light');
+          const theme = isLight ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          try { localStorage.setItem('drx-theme', theme); } catch (_) { /* Theme still works for this page. */ }
+          toggles.forEach(item => {
+            const itemIcon = item.querySelector('i');
+            if (itemIcon) itemIcon.className = theme === 'dark' ? 'bi bi-moon' : 'bi bi-sun';
+            item.setAttribute('aria-pressed', String(theme === 'light'));
+          });
+          emit(document.documentElement, 'theme-change', { theme });
+        };
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          apply();
+          return;
+        }
+        // Circular reveal from the toggle button instead of a plain swap.
+        const root = document.documentElement;
+        const rect = toggle.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.classList.add('theme-switching');
+        const transition = document.startViewTransition(apply);
+        transition.ready.then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => { /* Reveal skipped; the theme is applied either way. */ });
+        transition.finished.then(
+          () => root.classList.remove('theme-switching'),
+          () => root.classList.remove('theme-switching')
+        );
+        // Failsafe: a stalled transition must not keep the reveal class forever.
+        setTimeout(() => root.classList.remove('theme-switching'), 1600);
       });
     });
+    requestAnimationFrame(() => document.documentElement.classList.add('theme-ready'));
   }
 
   function initNavbar(opts = {}) {
