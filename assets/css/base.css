@@ -125,5 +125,8 @@ textarea { font: inherit; }
    crossfade and the named navbar/footer morphs are switched off while it runs. */
 html.theme-switching::view-transition-old(root),
 html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Holds the new snapshot at zero radius until the WAAPI reveal starts;
+   without it the theme flashes fully on for a frame before the circle grows. */
+html.theme-switching::view-transition-new(root) { clip-path: circle(0px at var(--drx-reveal-x, 50%) var(--drx-reveal-y, 50%)); }
 html.theme-switching .site-nav,
 html.theme-switching .site-footer { view-transition-name: none; }

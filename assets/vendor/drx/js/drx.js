@@ -163,12 +163,15 @@ globalThis.DRX = (() => {
         const x = rect.left + rect.width / 2;
         const y = rect.top + rect.height / 2;
         const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        // CSS holds the new snapshot clipped to this point until the reveal starts.
+        root.style.setProperty('--drx-reveal-x', `${x}px`);
+        root.style.setProperty('--drx-reveal-y', `${y}px`);
         root.classList.add('theme-switching');
         const transition = document.startViewTransition(apply);
         transition.ready.then(() => {
           root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)', pseudoElement: '::view-transition-new(root)' }
+            { duration: 560, easing: 'cubic-bezier(.45, 0, .08, 1)', fill: 'both', pseudoElement: '::view-transition-new(root)' }
           );
         }).catch(() => { /* Reveal skipped; the theme is applied either way. */ });
         transition.finished.then(
