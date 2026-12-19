@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Note: placed before the font preloads so a redirected visit never fetches them, and replace() keeps the back button out of a redirect loop. -->
+  <!-- Note: 'in' is the legacy Indonesian code that some Android webviews still report. -->
+  <script>var lang=(navigator.language||'en').toLowerCase().split('-')[0];location.replace(lang==='id'||lang==='in'?'id/':'en/')</script>
   <meta name="description" content="Portfolio of DranxX, a developer in Indonesia working on Roblox gameplay, backend systems, developer tools, bots, and AI models.">
   <link rel="canonical" href="https://dranxx.com/">
     <meta property="og:type" content="website">
@@ -32,10 +35,12 @@
   </style>
 </head>
 <body>
-  <main>
-    <p>Select language / Pilih bahasa</p>
-    <a href="en/">English</a>
-    <a href="id/" lang="id">Bahasa Indonesia</a>
-  </main>
+  <noscript>
+    <main>
+      <p>Select language / Pilih bahasa</p>
+      <a href="en/">English</a>
+      <a href="id/" lang="id">Bahasa Indonesia</a>
+    </main>
+  </noscript>
 </body>
 </html>
