@@ -148,7 +148,7 @@
       const countNodes = [...document.querySelectorAll('[data-project-count]')];
       const summary = document.querySelector('[data-project-summary]');
       const emptyState = document.querySelector('[data-project-empty]');
-      const state = { query: '', category: 'all' };
+      const state = { query: normalizeFilterText(search?.value || ''), category: 'all' };
 
       const matchesProject = card => {
         const scopes = (card.dataset.scopes || '').split(/\s+/).filter(Boolean);
@@ -167,9 +167,11 @@
       };
 
       const applyProjectFilters = () => {
+        const hasActiveFilters = Boolean(search?.value || state.category !== 'all');
         let visibleCount = 0;
         document.querySelectorAll('[data-project-card]').forEach(card => {
           const visible = matchesProject(card);
+          if (hasActiveFilters) card.classList.remove('drx-reveal');
           card.hidden = !visible;
           if (visible) visibleCount += 1;
         });
@@ -177,7 +179,6 @@
         if (summary) summary.textContent = describeFilters();
         if (emptyState) emptyState.hidden = visibleCount !== 0;
         filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.projectFilter === state.category)));
-        const hasActiveFilters = Boolean(state.query || state.category !== 'all');
         clearButtons.forEach(button => { button.disabled = !hasActiveFilters; });
       };
 

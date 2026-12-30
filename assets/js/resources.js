@@ -54,7 +54,7 @@
         emptyCategory: 'Tidak ada resource pada kategori ini.',
         stable: 'Stable',
         searchLabel: 'Cari resource',
-        searchPlaceholder: 'Nama atau topik. Misalnya: chat',
+        searchPlaceholder: 'Nama atau topik',
         categoryLabel: 'Kategori',
         clear: 'Reset'
       } : {
@@ -85,7 +85,7 @@
         emptyCategory: 'No resources in this category.',
         stable: 'Stable',
         searchLabel: 'Find a resource',
-        searchPlaceholder: 'Name or topic. Try: chat',
+        searchPlaceholder: 'Name or topic',
         categoryLabel: 'Category',
         clear: 'Reset'
       };
@@ -261,12 +261,14 @@
 
     applyFilters() {
       const tokens = this.activeQuery.split(' ').filter(Boolean);
+      const hasActive = this.activeCategory !== 'all' || Boolean(this.root.querySelector('[data-resource-search]')?.value);
       let visible = 0;
       this.root.querySelectorAll('[data-resource-card]').forEach(card => {
         const categoryMatch = this.activeCategory === 'all' || card.dataset.resourceCategory === this.activeCategory;
         const haystack = card.dataset.resourceSearch || '';
         const queryMatch = !tokens.length || tokens.every(token => haystack.includes(token));
         const matches = categoryMatch && queryMatch;
+        if (hasActive) card.classList.remove('drx-reveal');
         card.hidden = !matches;
         if (matches) visible += 1;
       });
@@ -281,7 +283,6 @@
         empty.hidden = visible !== 0;
         empty.textContent = tokens.length ? this.copy.empty : this.copy.emptyCategory;
       }
-      const hasActive = this.activeCategory !== 'all' || tokens.length > 0;
       if (clear) clear.disabled = !hasActive;
     }
 
@@ -437,6 +438,7 @@
       if (searchInput) {
         searchInput.setAttribute('aria-label', this.copy.searchLabel);
         searchInput.placeholder = this.copy.searchPlaceholder;
+        this.activeQuery = normalizeFilterText(searchInput.value);
         let timer = 0;
         searchInput.addEventListener('input', () => {
           window.clearTimeout(timer);

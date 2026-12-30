@@ -9,7 +9,7 @@
     siteName: 'DranxX',
     ownerName: 'Bramadya Fiqri Kurniawan Sinaga',
     titleSuffix: isIndonesian ? 'DranxX - Portofolio Developer' : 'DranxX - Developer Portfolio',
-    email: 'dranxx.contact@gmail.com',
+    email: 'contact@dranxx.com',
     tagline: isIndonesian
       ? 'Game dan software developer dari Indonesia, dengan pengalaman 5 tahun mengerjakan proyek game development, system design, AI/ML, optimisasi, dan keamanan.'
       : 'Game and software developer from Indonesia, with 5 years of projects across game development, system design, AI/ML, optimization, and security.',

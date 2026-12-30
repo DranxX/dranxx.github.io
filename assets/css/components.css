@@ -306,58 +306,86 @@
 
 .project-filter-meta a { color: var(--drx-primary); }
 
-.project-discovery {
-  margin-bottom: 0;
-  border: 1px solid var(--line);
-  background: var(--ink);
-}
-
-.project-query-row {
-  padding: 22px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-
-.project-query-row .drx-field { margin: 0; }
-.project-query-row .drx-label { display: block; margin-bottom: 9px; font-size: 11px; }
-.project-query-row .drx-input { min-height: 44px; }
-
-.project-facet-row {
-  padding: 18px 22px 20px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.project-clear { min-height: 44px; padding: 8px 14px; font-size: 11px; }
+.project-toolbar .catalog-title,
+.resource-library-head .display-heading { margin-bottom: 0; }
 .catalog-title { font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); font-weight: 700; }
+
+.catalog-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 24px;
+  align-items: end;
+}
+.catalog-controls .drx-field { min-width: 0; margin: 0; gap: 8px; }
+.catalog-controls .drx-label { font-size: 12px; margin: 0; }
+.catalog-controls .drx-input-group { align-items: center; }
+.catalog-controls .drx-input-addon {
+  position: absolute;
+  left: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  font-size: 16px;
+}
+.catalog-controls .drx-input {
+  min-width: 0;
+  height: 44px;
+  padding: 8px 12px 8px 44px;
+  border-color: var(--line-strong);
+  font-size: 14px;
+}
+.catalog-controls .drx-input::placeholder { color: var(--muted); font-size: 13px; }
+.catalog-controls .drx-input:focus { border-color: var(--drx-primary); }
 .catalog-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.catalog-filter { min-height: 44px; padding: 10px 16px; border: 1px solid var(--glass-line); background: var(--glass-fill); color: var(--muted); font-family: inherit; font-size: 12px; line-height: 1.4; cursor: pointer; transition: color 180ms ease, border-color 180ms ease, background 180ms ease; }
-.catalog-filter:hover { color: var(--foreground); border-color: var(--drx-primary); background: rgba(255, 255, 255, 0.06); }
-.catalog-filter[aria-pressed="true"] { color: var(--foreground); border-color: var(--drx-primary); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 -2px 0 var(--drx-primary); }
+.catalog-filter {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+@media (hover: hover) {
+  .catalog-filter:hover { color: var(--foreground); border-color: var(--drx-primary); }
+}
+.catalog-filter[aria-pressed="true"] {
+  color: var(--drx-primary);
+  border-color: currentColor;
+  background-color: var(--drx-primary-muted);
+  box-shadow: inset 0 -2px currentColor;
+}
 .catalog-filter:focus-visible,
 .showcase-step:focus-visible,
 .system-details summary:focus-visible,
 .case-credits summary:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 
-.project-result-bar {
-  min-height: 42px;
-  padding: 12px 2px;
+.catalog-results {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: .01em;
-  text-transform: none;
+  gap: 12px;
+  padding-top: 8px;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
 }
-
-.project-result-bar [data-project-count] { color: var(--foreground); }
-.project-result-bar [data-project-summary] { min-width: 0; overflow-wrap: anywhere; text-align: right; }
+.catalog-results [role="status"] { flex-shrink: 0; }
+.catalog-results [data-project-summary] { color: var(--muted); overflow-wrap: anywhere; }
+.catalog-results:has(:disabled) [data-project-summary] { display: none; }
+.catalog-results .drx-btn {
+  flex: none;
+  margin-left: auto;
+  padding: 8px 12px;
+  min-height: 44px;
+  font: 500 13px var(--font-mono);
+  text-transform: none;
+  color: var(--drx-primary);
+}
+.catalog-results .drx-btn:disabled { border-color: transparent; color: var(--muted); opacity: 1; }
 .project-empty { margin-top: 1px; border: 1px solid var(--line); background: var(--ink); }
 
 /* CTA ------------------------------------------------------------------- */
